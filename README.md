@@ -51,3 +51,19 @@ We reconstructed a frozen MLX text base from Prism and ran five cumulative round
 The main cycle ran for about 50 hours across the five jobs. Separate recovery experiments followed. On a matched 440-question development panel, the MLX base scored 213 and the full Phase 5 adapter scored 168. Selective recovery reached 230. Further experiments reached 232, then 234 through combining adapter directions from different checkpoints. The final four-point gain included 14 wins and 10 losses. The highest-scoring checkpoint got 43/50 tool decisions and 24/60 short answers. None of the 13 consolidation candidates preserved every subject score. The 245/440 target remains open.
 
 The V9 Q8_0 export received five smoke checks on a Mac and was installed for phone testing. Its full GGUF benchmark is pending. The V8 download predates this training cycle.
+
+## Prism performance against the first standalone GGUF
+
+On the same 253 local development requests, the first standalone GGUF scored 111/253 (43.87%), the first compact build scored 134/253 and Prism scored 162/253 (64.03%). That is 51 additional correct responses, **20.16 percentage points** or **45.95% relative improvement** from the standalone baseline. The starting GGUF already included an earlier tool-token edit. We lack an untouched LiquidAI baseline for this comparison.
+
+| Selected measure | First standalone | V8 Prism |
+|---|---:|---:|
+| Tool decisions and arguments | 39/50 | 50/50 |
+| Python repairs passing every check | 8/16 | 13/16 |
+| Individual Python checks | 94/120 | 111/120 |
+| Exact arithmetic with template assistance | 0/13 | 13/13 |
+| Strict instructions | 4/18 | 15/18 |
+
+The first compact build removed a redundant output projection, adjusted quantized token weights and revised the embedded chat template. Later rounds tested targeted changes under fixed generation limits, replayed earlier successes and checked fresh problems. The strict instruction series began at 9/18 after earlier changes. The table uses the earlier standalone reference. Python checks overlap with repairs. The model and its template were developed using these requests. On the 122 new requests shared by Focus and Prism, both scored 68. The measured gain applies to this local panel.
+
+**In development — V9 Spectrum.** The next goal is to retain coding, reasoning and tool performance together on new tasks. The five-phase training results above use a different evaluation set.
